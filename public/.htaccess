@@ -9,6 +9,13 @@
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
+    # Requests for the raw website/public/ path duplicate the site: send them to the canonical URL.
+    RewriteCond %{THE_REQUEST} \s/+website/public/ [NC]
+    RewriteRule ^ / [R=301,L]
+
+    # This app has no PHP files except index.php. Return 410 Gone for old probe URLs (recommend.php, furusato.php, etc.).
+    RewriteRule ^(?!index\.php$).+\.php$ - [G,L,NC]
+
     # Redirect Trailing Slashes If Not A Folder...
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_URI} (.+)/$
