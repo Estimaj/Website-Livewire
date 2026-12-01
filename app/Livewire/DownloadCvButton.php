@@ -2,13 +2,14 @@
 
 namespace App\Livewire;
 
+use Illuminate\Contracts\View\View;
 use Livewire\Component;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class DownloadCvButton extends Component
 {
-    /** 
-     * Emit the downloadCv event
+    /**
+     * Dispatch the download-cv event and stream the CV file.
      */
     public function downloadCv(): BinaryFileResponse
     {
@@ -22,7 +23,7 @@ class DownloadCvButton extends Component
         );
     }
 
-    public function render()
+    public function render(): View
     {
         return view('livewire.download-cv-button');
     }

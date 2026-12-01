@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Enums\ActivityType;
 use Facades\App\Services\ActivityLoggerService;
+use Illuminate\Contracts\View\View;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -16,7 +17,7 @@ class DownloadCv extends Component
         $this->count = ActivityLoggerService::count(ActivityType::CV_DOWNLOAD);
     }
 
-    public function render()
+    public function render(): View
     {
         return view('livewire.download-cv');
     }
