@@ -1,9 +1,11 @@
-# Upload to: public_html/.htaccess (WinterNode/cPanel → public_html)
-# FTP deploy targets public_html/website/ only — NOT deployed by CI.
-# See docs/plan/reinstall-runbook.md Phase 5.1
-
+# Upload to: public_html/.htaccess
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteRule ^$ website/public/ [L]
-    RewriteRule ^((?!website/public/).*)$ website/public/$1 [L]
+
+    # Homepage: serve the Laravel front controller directly.
+    # A bare folder has no index file, so Apache returns 403.
+    RewriteRule ^$ public/index.php [L]
+
+    # Everything else: pass through to the app's public folder
+    RewriteRule ^((?!public/).*)$ public/$1 [L]
 </IfModule>
