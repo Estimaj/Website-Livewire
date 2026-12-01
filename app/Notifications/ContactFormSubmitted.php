@@ -14,11 +14,12 @@ class ContactFormSubmitted extends Notification implements ShouldQueue
 
     /**
      * Create a new notification instance.
+     *
+     * @param  array{firstName: string, lastName: string, email: string, phone: string, message: string}  $formData
      */
     public function __construct(
         private readonly array $formData
-    ) {
-    }
+    ) {}
 
     /**
      * Get the notification's delivery channels.
@@ -35,7 +36,7 @@ class ContactFormSubmitted extends Notification implements ShouldQueue
      */
     public function toMail(object $notifiable): MailMessage
     {
-        return (new MailMessage())
+        return new MailMessage()
             ->view(
                 'emails.contact-form-submitted',
                 ['data' => $this->formData]
@@ -46,15 +47,15 @@ class ContactFormSubmitted extends Notification implements ShouldQueue
     /**
      * Get the Telegram representation of the notification.
      */
-    public function toTelegram(object $notifiable)
+    public function toTelegram(object $notifiable): TelegramMessage
     {
         $fullName = "{$this->formData['firstName']} {$this->formData['lastName']}";
 
         return TelegramMessage::create()
-            ->content("🔔 New Contact Form Submission\n\n" .
-                "From: {$fullName}\n" .
-                "Email: {$this->formData['email']}\n" .
-                "Phone: {$this->formData['phone']}\n\n" .
+            ->content("🔔 New Contact Form Submission\n\n".
+                "From: {$fullName}\n".
+                "Email: {$this->formData['email']}\n".
+                "Phone: {$this->formData['phone']}\n\n".
                 "Message:\n{$this->formData['message']}");
     }
 

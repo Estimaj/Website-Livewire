@@ -6,6 +6,7 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
+use Throwable;
 
 class MigrateCheck extends Command
 {
@@ -26,19 +27,20 @@ class MigrateCheck extends Command
     /**
      * Execute the console command.
      */
-    public function handle()
+    public function handle(): void
     {
         try {
             // Ensure migrations table exists
-            if (!Schema::hasTable('migrations')) {
+            if (! Schema::hasTable('migrations')) {
                 Log::info('Initial migration running...');
                 Artisan::call('migrate', ['--force' => true]);
                 Log::info('Initial migration completed');
+
                 return;
             }
 
             // Check for pending migrations
-            $output = Artisan::call('migrate:status');
+            Artisan::call('migrate:status');
             $status = Artisan::output();
 
             if (str_contains($status, 'Pending')) {
@@ -46,8 +48,8 @@ class MigrateCheck extends Command
                 Artisan::call('migrate', ['--force' => true]);
                 Log::info('Migrations completed successfully');
             }
-        } catch (\Exception $e) {
-            Log::error('Migration failed: ' . $e->getMessage());
+        } catch (Throwable $e) {
+            Log::error('Migration failed: '.$e->getMessage());
             throw $e;
         }
     }

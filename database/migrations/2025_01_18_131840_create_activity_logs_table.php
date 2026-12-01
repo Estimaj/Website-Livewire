@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('type')->comment("e.g., 'form_submission', 'cv_download'.");
             $table->string('user_ip')->nullable();
-            $table->text('metadata')->nullable()->comment("Optional additional details.");
-            $table->string('user_agent')->nullable()->comment("Browser or device info.");
+            $table->text('metadata')->nullable()->comment('Optional additional details.');
+            $table->string('user_agent')->nullable()->comment('Browser or device info.');
             $table->timestamps();
         });
     }

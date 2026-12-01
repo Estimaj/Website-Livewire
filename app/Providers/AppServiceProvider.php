@@ -22,8 +22,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        RateLimiter::for('contact-form', function (Request $request) {
-            return Limit::perHour(5)->by($request->ip());
-        });
+        RateLimiter::for('contact-form', fn (Request $request) => Limit::perHour(5)->by($request->ip()));
     }
 }
